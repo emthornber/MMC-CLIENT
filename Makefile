@@ -9,21 +9,19 @@
 
 APPNAME=${shell npm pkg get name | tr -d '"'}
 VERSION=${shell npm pkg get version | tr -d '"'}
-OSNAME=${shell uname -s}
-ARCH=${shell uname -m}
 NODE_VERSION=20
 OUTDIR := dist
 INPDIR := spa
 RM=/bin/rm -f
 TS=`date "+%y%m%d-%H%M"`
 
-TARBALL=${APPNAME}_${OSNAME}_${ARCH}
-
 all: tarball
 
+.PHONY: tarball qbuild
+
 tarball: qbuild
-	${RM} ${OUTDIR}/${TARBALL}_*.tar.gz
-	(cd ${OUTDIR} && tar -czf ${TARBALL}_${TS}.tar.gz ${INPDIR})
+	${RM} ${OUTDIR}/${APPNAME}-*.tar.gz
+	(cd ${OUTDIR} && tar -czf ${APPNAME}-bundle-${VERSION}.tar.gz ${INPDIR})
 
 qbuild :
 	export NVM_DIR="${HOME}/.nvm" ; \. ${NVM_DIR}/nvm.sh ; nvm use ${NODE_VERSION}
